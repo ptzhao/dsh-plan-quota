@@ -17,7 +17,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
 const VALIDATOR = path.resolve(HERE, '../.market-validator/lib/index.js')
 
-const repoUrl = process.argv[2] ?? 'https://github.com/OWNER/dsh-plan-quota'
+const repoUrl = process.argv[2] ?? 'https://github.com/ptzhao/dsh-plan-quota'
 const commit = process.argv[3] ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
 
 if (!/^[0-9a-f]{40}$/.test(commit)) {

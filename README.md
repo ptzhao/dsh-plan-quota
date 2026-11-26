@@ -20,7 +20,7 @@
 **从源码仓库**（推荐，无需 npm）：
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/<你的账号>/dsh-plan-quota.git
+dsh plugin --profile desktop add git+https://github.com/ptzhao/dsh-plan-quota.git
 ```
 
 **从 npm**：
@@ -122,7 +122,7 @@ node test/test-render-regression.mjs # 同上，针对客户端的 hook 顺序
 
 # 生成插件市场索引
 node scripts/setup-validator.mjs     # 把 Harness 的校验器取出来
-node scripts/make-market-index.mjs https://github.com/<你的账号>/dsh-plan-quota
+node scripts/make-market-index.mjs https://github.com/ptzhao/dsh-plan-quota
 ```
 
 密钥只从环境变量读，仓库里没有明文凭据。
