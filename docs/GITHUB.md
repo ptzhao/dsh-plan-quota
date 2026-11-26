@@ -268,7 +268,72 @@ dsh plugin --profile desktop add git+https://github.com/ptzhao/dsh-plan-quota.gi
 
 ---
 
-## 九、目录里有什么
+## 十、已发布
+
+仓库：**https://github.com/ptzhao/dsh-plan-quota**
+
+```
+ea3141a fix: pin the market index to the last non-index commit
+1230f48 chore: pin the market index to the release commit
+1a2e926 chore: point the package and docs at the ptzhao/dsh-plan-quota repository
+7a1ba11 docs: point the README at the publishing and distribution guides
+8187fa1 chore: add plugin-market index and the GitHub publishing guide
+adb4ceb feat: MiniMax subscription plan quota in the composer dock
+```
+
+### 别人怎么装
+
+**从 GitHub**（无需 npm）：
+
+```sh
+dsh plugin --profile desktop add git+https://github.com/ptzhao/dsh-plan-quota.git
+```
+
+**走插件市场**：Plugins → 发现 → 添加索引源 →
+
+```
+https://raw.githubusercontent.com/ptzhao/dsh-plan-quota/main/market-index.json
+```
+
+### 本机的注意事项
+
+这台机器上 git 有两个：
+
+| 路径 | 说明 |
+|---|---|
+| `C:\Program Files\Git\cmd\git.exe` | 标准的 Git for Windows，**带 GCM**，用这个 |
+| `~/.dsh/dsh-ops/.../git.exe` | dsh-ops 自带的，没有 credential helper |
+
+仓库里已经配好了：
+
+```
+credential.helper = C:/Program Files/Git/ucrt64/bin/git-credential-manager.exe
+```
+
+（仓库本地的配置，不影响全局。）
+
+### 推送时的两个坑
+
+1. **仓库是建在 GitHub 上之后才推的** —— GitHub 自动生成了一个
+   "Initial commit"（只有一个 README），和本地的历史没有共同祖先。
+   推送需要 `--force-with-lease`：
+
+   ```sh
+   git push --force-with-lease=refs/heads/main:<远端当前的SHA> -u origin main
+   ```
+
+   `--force-with-lease` 只在远端还是你 fetch 到的那个 commit 时才覆盖，
+   不会误删别人的提交。
+
+2. **这台机器到 github.com 的连接会随机被重置** —— 表现是
+   `Recv failure: Connection was reset` 或
+   `Failed to connect to github.com:443`。
+   curl 同时却是好的，所以是 git 自己的连接路径问题。
+   重试几次通常能过。
+
+---
+
+## 十一、目录里有什么
 
 ```
 dsh-plan-quota/
@@ -284,7 +349,8 @@ dsh-plan-quota/
 ├── docs/
 │   ├── DESIGN.md            设计与实现记录
 │   ├── DETAIL.md            插件详情页
-│   └── DISTRIBUTION.md      分发指南
+│   ├── DISTRIBUTION.md      分发指南
+│   └── GITHUB.md            本文件
 ├── scripts/
 │   ├── setup-validator.mjs  把校验器取出来
 │   └── make-market-index.mjs 生成并验证索引
