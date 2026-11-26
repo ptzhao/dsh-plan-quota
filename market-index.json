@@ -71,7 +71,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/ptzhao/dsh-plan-quota",
-            "commit": "7a1ba115cdeca3c7c7a414a539f0a5eee104072f"
+            "commit": "1a2e9264a841b08c3439c4e4d723bb5ba611173d"
           },
           "engines": {
             "dsh": ">=0.2.0 <0.3.0"
