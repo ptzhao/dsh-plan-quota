@@ -2,6 +2,9 @@
 node_modules/
 *.tgz
 
+# The market-index validator, vendored at build time by scripts/setup-validator.mjs
+.market-validator/
+
 # Editor / OS noise
 .DS_Store
 Thumbs.db

@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "title": {
+    "en": "dsh-plan-quota",
+    "zh-cn": "dsh-plan-quota 套餐额度"
+  },
+  "description": {
+    "en": "Community plugin index for dsh-plan-quota, a DSH plugin that shows AI subscription plan quota in the composer dock.",
+    "zh-cn": "dsh-plan-quota 的社区插件索引 —— 在对话框底部显示大模型订阅套餐额度的 DSH 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "utility": {
+        "title": {
+          "en": "Utility",
+          "zh-cn": "实用工具"
+        }
+      }
+    },
+    "labels": {
+      "quota": {
+        "title": {
+          "en": "Quota",
+          "zh-cn": "额度"
+        }
+      },
+      "minimax": {
+        "title": {
+          "en": "MiniMax",
+          "zh-cn": "MiniMax"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-plan-quota",
+      "title": {
+        "en": "Plan quota",
+        "zh-cn": "套餐额度"
+      },
+      "description": {
+        "en": "Shows the remaining quota of your AI subscription plan in the composer dock, next to the session statistics.",
+        "zh-cn": "在对话框底部的统计栏里显示大模型订阅套餐的剩余额度。"
+      },
+      "icon": "icon.svg",
+      "author": "dsh-plan-quota contributors",
+      "homepage": "https://github.com/OWNER/dsh-plan-quota",
+      "repository": {
+        "url": "https://github.com/OWNER/dsh-plan-quota"
+      },
+      "metadata": {
+        "category": "utility",
+        "keywords": [
+          "dsh",
+          "quota",
+          "plan",
+          "minimax",
+          "usage"
+        ],
+        "labels": [
+          "quota",
+          "minimax"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1795651200,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/OWNER/dsh-plan-quota",
+            "commit": "adb4ceb4d9bdbbda3119aede166de63826e216a3"
+          },
+          "engines": {
+            "dsh": ">=0.2.0 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
