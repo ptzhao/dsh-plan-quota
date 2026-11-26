@@ -42,6 +42,9 @@ dsh plugin --profile desktop add link:/绝对路径/dsh-plan-quota
 **在其它电脑上安装**（拷目录 / tarball / npm / 插件市场）见
 [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md)。
 
+**发布到 GitHub**（建仓库 / 推送 / 生成插件市场索引）见
+[`docs/GITHUB.md`](docs/GITHUB.md)。
+
 ---
 
 ## 配置
@@ -81,6 +84,7 @@ Authorization: Bearer <MINIMAX_CN_API_KEY>
 {
   ok: true,
   planName: 'MiniMax M Plan',
+  planLabel: 'TokenPlanMax',
   windows: [
     { key: 'interval', label: '5h', remainingPct: 63, remainsMs: 5_800_000, resetAt: 1795622400000 },
     { key: 'weekly',  label: 'weekly', remainingPct: 100, remainsMs: 349_856_085, resetAt: 1795968000000 },
@@ -103,10 +107,11 @@ Authorization: Bearer <MINIMAX_CN_API_KEY>
 
 ---
 
-## 测试
+## 开发
 
 ```sh
-node test/test-provider.mjs          # 语法/清单检查 + 适配器离线用例
+# 跑测试
+node test/test-provider.mjs          # 语法/清单 + 适配器离线用例
 MINIMAX_API_KEY=<key> node test/test-provider.mjs   # 追加真实接口检查
 node test/test-host.mjs              # 宿主半：mock ctx 驱动真实代码
 node test/test-toggle.mjs            # 启用 → 停用 → 再启用
@@ -114,16 +119,24 @@ node test/test-render.mjs            # 连渲两帧，比较 hook 顺序
 node test/test-locale.mjs            # 复现 Harness 的 locale 查表逻辑
 node test/test-regression.mjs        # 确认上面的测试能抓住已修的 bug
 node test/test-render-regression.mjs # 同上，针对客户端的 hook 顺序
+
+# 生成插件市场索引
+node scripts/setup-validator.mjs     # 把 Harness 的校验器取出来
+node scripts/make-market-index.mjs https://github.com/<你的账号>/dsh-plan-quota
 ```
 
 密钥只从环境变量读，仓库里没有明文凭据。
 
 ---
 
-## 设计文档
+## 文档
 
-见 [`docs/DESIGN.md`](docs/DESIGN.md) —— 位置选型依据、字段语义实测推导、
-样式规范、以及踩过的坑（locale id 是 `zh` 不是 `zh-CN`、Host 半边需重启等）。
+| 文档 | 内容 |
+|---|---|
+| [`docs/DESIGN.md`](docs/DESIGN.md) | 设计与实现记录：选型依据、字段语义实测、样式规范、踩过的坑 |
+| [`docs/DISTRIBUTION.md`](docs/DISTRIBUTION.md) | 在其它电脑上安装 |
+| [`docs/GITHUB.md`](docs/GITHUB.md) | 发布到 GitHub |
+| [`docs/DETAIL.md`](docs/DETAIL.md) | 插件详情页（Plugin Manager 显示） |
 
 ---
 
