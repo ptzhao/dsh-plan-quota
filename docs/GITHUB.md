@@ -15,7 +15,7 @@ git log --oneline -1
 
 ### 2. 想清楚仓库地址
 
-下文用 `https://github.com/<你的账号>/dsh-plan-quota` 举例。
+下文用 `https://github.com/ptzhao/dsh-plan-quota` 举例。
 **换成你自己的**。
 
 仓库名建议就用 `dsh-plan-quota` —— 和 npm 包名一致，好记也好搜。
@@ -40,7 +40,7 @@ git log --oneline -1
 
 ```sh
 cd dsh-plan-quota
-git remote add origin https://github.com/<你的账号>/dsh-plan-quota.git
+git remote add origin https://github.com/ptzhao/dsh-plan-quota.git
 git push -u origin main
 ```
 
@@ -64,7 +64,7 @@ git push -u origin main
 **B. SSH**
 
 ```sh
-git remote set-url origin git@github.com:<你的账号>/dsh-plan-quota.git
+git remote set-url origin git@github.com:ptzhao/dsh-plan-quota.git
 git push -u origin main
 ```
 
@@ -79,14 +79,12 @@ gh repo create dsh-plan-quota --public --source=. --push
 
 ---
 
-## 四、更新仓库里的链接
+## 四、仓库里的链接已经填好了
 
-推送之前，仓库里还有几处 `OWNER` / `<你的账号>` 占位符要改：
+`package.json` 的 `homepage` / `repository` / `bugs` 已经指向
+`https://github.com/ptzhao/dsh-plan-quota`。
 
-```sh
-# package.json
-#   "homepage" / "repository" 加上真实地址
-```
+换仓库地址的话改这三处，然后重新生成索引：
 
 ```json
 {
@@ -110,7 +108,7 @@ gh repo create dsh-plan-quota --public --source=. --push
 ### 方式 1：直接从 GitHub 装（最直接）
 
 ```sh
-dsh plugin --profile desktop add git+https://github.com/<你的账号>/dsh-plan-quota.git
+dsh plugin --profile desktop add git+https://github.com/ptzhao/dsh-plan-quota.git
 ```
 
 pnpm 会 clone 仓库、按 `package.json` 里的 `dsh.bundle.patch` 挂载插件行。
@@ -126,7 +124,7 @@ pnpm 会 clone 仓库、按 `package.json` 里的 `dsh.bundle.patch` 挂载插�
 3. 填这个 URL：
 
 ```
-https://raw.githubusercontent.com/<你的账号>/dsh-plan-quota/main/market-index.json
+https://raw.githubusercontent.com/ptzhao/dsh-plan-quota/main/market-index.json
 ```
 
 4. 搜索 "quota" 或 "plan quota"，点安装
@@ -162,7 +160,7 @@ node scripts/setup-validator.mjs
 ### 生成
 
 ```sh
-node scripts/make-market-index.mjs https://github.com/<你的账号>/dsh-plan-quota
+node scripts/make-market-index.mjs https://github.com/ptzhao/dsh-plan-quota
 ```
 
 它会：
@@ -175,7 +173,7 @@ node scripts/make-market-index.mjs https://github.com/<你的账号>/dsh-plan-qu
 ```
 index is valid ✓
   plugins: dsh-plan-quota@0.1.0
-  install spec: git+https://github.com/<你的账号>/dsh-plan-quota.git#adb4ceb...
+  install spec: git+https://github.com/ptzhao/dsh-plan-quota.git#adb4ceb...
 ```
 
 ### 提交
@@ -191,19 +189,31 @@ git push
 索引里的 `commit` 字段钉死了具体版本。每次发新版：
 
 ```sh
-# 1. 改版本号、打标签、提交
-git tag v0.2.0
-git push --tags
+# 1. 改版本号、提交、推送
+#    （package.json 的 version、CHANGELOG 之类都在这一步）
+git add -A && git commit -m "feat: v0.2.0"
+git push
 
-# 2. 重新生成索引（会读到新的 HEAD）
-node scripts/make-market-index.mjs https://github.com/<你的账号>/dsh-plan-quota
+# 2. 重新生成索引
+node scripts/make-market-index.mjs https://github.com/ptzhao/dsh-plan-quota
 
-# 3. 提交索引
-git add market-index.json && git commit -m "chore: index v0.2.0" && git push
+# 3. 提交索引、再推一次
+git add market-index.json
+git commit -m "chore: index v0.2.0"
+git push
 ```
 
-顺序很重要：**索引里的 commit 必须已经推上去了**，否则别人装的是
-「索引指向的 commit 在远端不存在」。
+**索引钉的是哪个 commit？**
+
+生成器默认钉**最后一个不含索引文件本身的 commit**。原因是：索引必须指向一个
+「已经包含全部插件文件、而且已经推上去了」的 commit。如果钉 HEAD，
+而 HEAD 恰好是「提交索引」那个 commit，就会出现自指 —— 别人按索引去装的时候，
+那个 commit 在远端还不存在（你还没推）。
+
+所以正确的顺序永远是：**先推代码 → 再生成索引 → 再提交推送索引**。
+
+> 想手动指定别的 commit：`node scripts/make-market-index.mjs <url> <40位SHA>`
+> 想强行钉 HEAD：加 `--head`（一般不需要）。
 
 ---
 
@@ -242,7 +252,7 @@ git add market-index.json && git commit -m "chore: index v0.2.0" && git push
 
 ```sh
 dsh plugin --profile desktop remove dsh-plan-quota
-dsh plugin --profile desktop add git+https://github.com/<你的账号>/dsh-plan-quota.git
+dsh plugin --profile desktop add git+https://github.com/ptzhao/dsh-plan-quota.git
 ```
 
 ### 报版本不兼容

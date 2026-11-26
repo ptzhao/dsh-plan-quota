@@ -18,7 +18,29 @@ const ROOT = path.resolve(HERE, '..')
 const VALIDATOR = path.resolve(HERE, '../.market-validator/lib/index.js')
 
 const repoUrl = process.argv[2] ?? 'https://github.com/ptzhao/dsh-plan-quota'
-const commit = process.argv[3] ?? execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
+
+// The index pins a commit. It must pin a commit that already contains every
+// plugin file, so the default is the commit BEFORE the index file itself:
+// pinning HEAD would mean the index names a commit that does not yet contain
+// the index. `--head` pins HEAD instead, for the rare case where the caller
+// has already committed everything and accepts that the pinned commit
+// predates the index file.
+const pinHead = process.argv.includes('--head')
+let commit
+if (process.argv[3] !== undefined && !process.argv[3].startsWith('--')) {
+  commit = process.argv[3]
+} else if (pinHead) {
+  commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
+} else {
+  // The last commit that is not the index file itself.
+  const log = execFileSync('git', ['log', '--format=%H %s', '-20'], { cwd: ROOT, encoding: 'utf8' })
+  const line = log.split('\n').find((entry) => !/market index|market-index/i.test(entry))
+  if (line === undefined) {
+    console.error('could not find a commit to pin; pass one explicitly')
+    process.exit(2)
+  }
+  commit = line.slice(0, 40)
+}
 
 if (!/^[0-9a-f]{40}$/.test(commit)) {
   console.error('the commit must be a full 40-character lowercase SHA')
