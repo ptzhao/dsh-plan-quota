@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Plan quota",
+    "description": "Shows the remaining quota of your AI subscription plan in the composer dock, next to the session statistics.",
+    "detail": "docs/DETAIL.md"
+  }
+}

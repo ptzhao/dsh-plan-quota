@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Plan quota">
+  <circle cx="18" cy="18" r="11" fill="none" stroke="#247bbf" stroke-opacity="0.22" stroke-width="4"/>
+  <path d="M18 7a11 11 0 0 1 9.526 5.5" fill="none" stroke="#247bbf" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="18" cy="18" r="3.5" fill="#247bbf"/>
+</svg>

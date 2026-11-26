@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+*.tgz
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local credentials — never commit an API key
+.env
+.env.*
+k.txt
+*.key

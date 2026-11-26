@@ -1,0 +1,11 @@
+# dsh-plan-quota 的 bundle patch —— 把插件挂进 DSH 配置树。
+#
+# 本文件是插件的「挂载声明」。DSH 启动时按 bundle 层栈叠加各插件 patch，
+# 这个文件把本插件插入 Web/桌面 profile 的配置树。
+#
+# 安装：dsh plugin --profile desktop add link:<本目录绝对路径>
+#      或在 Plugins 页面「Add plugin」选择本地目录。
+
+- insert:
+    - id: dsh-plan-quota
+      name: 'dsh-plan-quota'
